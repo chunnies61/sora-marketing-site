@@ -1,4 +1,4 @@
-// SORA site: the walk scene, Hold for help demo, check-in timeline, mode tabs,
+// SORA site: the walk scene, Hold for help demo, mode tabs,
 // scroll reveals and nav state. No libraries.
 (function () {
   document.documentElement.classList.add('js');
@@ -143,27 +143,6 @@
     hold.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     hold.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); press(); } });
     hold.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); release(); } });
-  }
-
-  /* ---------- Missed check-in: the timeline plays once, "I'm OK" stops it at any step ---------- */
-  var esc = $('#esc');
-  if (esc) {
-    var escStart = $('#esc-start'), escOk = $('#esc-ok'), escStatus = $('#esc-status');
-    var escTimer = null;
-    var SAY = {
-      1: '0:00. Her circle knows. Tap “I’m OK” to stop it.',
-      2: '1:00. Her circle is asked to call her. Tap “I’m OK” to stop it.',
-      3: '2:00. Emergency services are one tap away.',
-      ok: 'Stopped. Nothing else happens.'
-    };
-    var escShow = function (key) { esc.setAttribute('data-step', key); escStatus.textContent = SAY[key]; };
-    var escRun = function (n) {
-      escShow(String(n));
-      if (n < 3) escTimer = setTimeout(function () { escRun(n + 1); }, 2600);
-      else { escTimer = null; escStart.textContent = 'Play it again'; }
-    };
-    escStart.addEventListener('click', function () { clearTimeout(escTimer); escRun(1); });
-    escOk.addEventListener('click', function () { clearTimeout(escTimer); escTimer = null; escShow('ok'); escStart.textContent = 'Play it again'; });
   }
 
   /* ---------- Demo 2 · Fake call: setup, incoming call, on the call ---------- */
