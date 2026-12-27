@@ -136,7 +136,7 @@
     var escTimer = null;
     var SAY = {
       1: '0:00. Her circle knows. Tap “I’m OK” to stop it.',
-      2: '1:00. Her phone asks her. Tap “I’m OK” to stop it.',
+      2: '1:00. Her circle is asked to call her. Tap “I’m OK” to stop it.',
       3: '2:00. Emergency services are one tap away.',
       ok: 'Stopped. Nothing else happens.'
     };
