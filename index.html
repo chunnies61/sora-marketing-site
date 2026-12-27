@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SORA: the friend who walks you home</title>
+  <meta name="description" content="SORA is a safety companion for iPhone and Apple Watch. She shares her walk with the circle she chose, and sharing ends at her door. Red Dot Award 2026 winner.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SORA: the friend who walks you home">
+  <meta property="og:description" content="A safety companion for iPhone and Apple Watch. Sharing starts when she walks and ends at her door.">
+  <link rel="canonical" href="https://yichuns.com/sora/">
+  <meta property="og:url" content="https://yichuns.com/sora/">
+  <meta property="og:image" content="https://yichuns.com/sora/assets/final/home.jpg">
+  <meta name="theme-color" content="#F6F6FA">
+  <link rel="icon" href="assets/devices/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a class="nav__brand" href="#top" aria-label="SORA home">
+        <img src="assets/devices/logo.png" alt="SORA" width="78" height="42">
+      </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#walk">The walk</a>
+        <a href="#modes">Modes</a>
+        <a href="#quiet">Quiet help</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#recognition">Recognition</a>
+        <a href="#team">Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 1 · Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-title">The friend who walks you&nbsp;home.</h1>
+          <p class="lede">A safety companion for iPhone and Apple&nbsp;Watch. Sharing ends at her door.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#walk">Walk home with Mei</a>
+            <a class="link-arrow" href="#modes">See the four modes</a>
+          </div>
+          <ul class="awards-line" aria-label="Recognition">
+            <li><a href="https://www.red-dot.org/project/sora-92728" target="_blank" rel="noopener"><strong>Red Dot</strong> Winner 2026</a></li>
+            <li><strong>MUSE</strong> Silver</li>
+          </ul>
+        </div>
+        <div class="hero__devices">
+          <figure class="phone phone--lg">
+            <img src="assets/final/home.jpg" width="616" height="1343" alt="SORA home screen: a map with the note 'Only you can see you, sharing starts when you walk', a Walk me home button showing 13 minutes, and Mom and Lia listed as walking with her.">
+          </figure>
+          <figure class="watch hero__watch">
+            <img src="assets/final/watch-nightwalk.jpg" width="301" height="369" alt="Apple Watch showing Nightwalk with the next check-in in 4 minutes 32 seconds.">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · Insight -->
+    <section class="insight" aria-labelledby="insight-title">
+      <div class="wrap insight__grid">
+        <div class="stat reveal">
+          <p class="stat__num">67<span>%</span></p>
+          <p class="stat__label" id="insight-title">Only 67% of women feel safe walking alone at night where they live.</p>
+          <p class="source">Gallup Global Safety Report 2025</p>
+        </div>
+        <div class="insight__prose reveal">
+          <p class="pull">“Text me when you’re home.”</p>
+          <p>Women already look after each other: a text, a shared location, a friend on the phone until the door. Those habits work, but each one is manual, easy to notice, or left on long after the walk.</p>
+          <p>SORA keeps the habit and takes the work out of it. She picks a mode and taps once. Her circle comes along, and nobody is tracked once she’s home.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · The walk: scroll- or drag-driven map scene -->
+    <section class="walk" id="walk" aria-labelledby="walk-title">
+      <div class="walk__stage">
+        <div class="wrap walk__grid">
+          <div class="walk__copy">
+            <p class="eyebrow">One walk, start to finish</p>
+            <h2 id="walk-title">Mei leaves a gig at 72nd Street. Home is 13 minutes away.</h2>
+            <p class="walk__clock"><span id="walk-time">10:29</span><small>PM</small></p>
+            <div class="walk__captions" aria-live="polite">
+              <p data-phase="0">One tap: <b>Walk me home</b>. Until she starts, only she can see herself on the map.</p>
+              <p data-phase="1">She takes the busier way, with 9 places still open, and picks who walks with her: Mom and Lia.</p>
+              <p data-phase="2">Mom and Lia see her route until she’s home. Check-ins, messages and Hold for help sit in one panel.</p>
+              <p data-phase="3"><b>Home safe.</b> Sharing ends by itself and the route is deleted. Mom sends love back.</p>
+            </div>
+            <div class="scrub">
+              <label class="sr-only" for="walk-scrub">Walk progress</label>
+              <span class="scrub__end">72 St</span>
+              <input type="range" id="walk-scrub" min="0" max="1000" value="0" step="1" aria-valuetext="10:29 PM, at West 72nd Street">
+              <span class="scrub__end">Home</span>
+            </div>
+          </div>
+          <div class="walk__visual">
+            <div class="map">
+              <p class="map__chip" id="map-chip"><span class="map__chip-dot"></span><span id="map-chip-text">Only you can see you</span></p>
+              <svg class="map__svg" viewBox="0 0 560 520" role="img" aria-labelledby="map-title">
+<title id="map-title">Map of the walk: up Amsterdam Avenue from West 72nd Street, right on West 84th Street to home.</title>
+<rect width="560" height="520" fill="#EBEDF4"/>
+<g transform="translate(0,-78) rotate(-29 280 260)">
+<rect x="438" y="-400" width="600" height="1400" fill="#D3E9D9"/>
+<line class="st" x1="-400" y1="1072" x2="438" y2="1072"/>
+<line class="st" x1="-400" y1="1040" x2="438" y2="1040"/>
+<line class="st" x1="-400" y1="1008" x2="438" y2="1008"/>
+<line class="st" x1="-400" y1="976" x2="438" y2="976"/>
+<line class="st" x1="-400" y1="944" x2="438" y2="944"/>
+<line class="st" x1="-400" y1="912" x2="438" y2="912"/>
+<line class="st" x1="-400" y1="880" x2="438" y2="880"/>
+<line class="st" x1="-400" y1="848" x2="438" y2="848"/>
+<line class="st" x1="-400" y1="816" x2="438" y2="816"/>
+<line class="st" x1="-400" y1="784" x2="438" y2="784"/>
+<line class="st" x1="-400" y1="752" x2="438" y2="752"/>
+<line class="st" x1="-400" y1="720" x2="438" y2="720"/>
+<line class="st" x1="-400" y1="688" x2="438" y2="688"/>
+<line class="st" x1="-400" y1="656" x2="438" y2="656"/>
+<line class="st" x1="-400" y1="624" x2="438" y2="624"/>
+<line class="st" x1="-400" y1="592" x2="438" y2="592"/>
+<line class="st" x1="-400" y1="560" x2="438" y2="560"/>
+<line class="st" x1="-400" y1="528" x2="438" y2="528"/>
+<line class="st" x1="-400" y1="496" x2="438" y2="496"/>
+<line class="st" x1="-400" y1="464" x2="438" y2="464"/>
+<line class="st" x1="-400" y1="432" x2="438" y2="432"/>
+<line class="st" x1="-400" y1="400" x2="438" y2="400"/>
+<line class="st" x1="-400" y1="368" x2="438" y2="368"/>
+<line class="st" x1="-400" y1="336" x2="438" y2="336"/>
+<line class="st" x1="-400" y1="304" x2="438" y2="304"/>
+<line class="st" x1="-400" y1="272" x2="438" y2="272"/>
+<line class="st" x1="-400" y1="240" x2="438" y2="240"/>
+<line class="st" x1="-400" y1="208" x2="438" y2="208"/>
+<line class="st" x1="-400" y1="176" x2="438" y2="176"/>
+<line class="st" x1="-400" y1="144" x2="438" y2="144"/>
+<line class="st" x1="-400" y1="112" x2="438" y2="112"/>
+<line class="st" x1="-400" y1="80" x2="438" y2="80"/>
+<line class="st" x1="-400" y1="48" x2="438" y2="48"/>
+<line class="st" x1="-400" y1="16" x2="438" y2="16"/>
+<line class="st" x1="-400" y1="-16" x2="438" y2="-16"/>
+<line class="st" x1="-400" y1="-48" x2="438" y2="-48"/>
+<line class="st" x1="-400" y1="-80" x2="438" y2="-80"/>
+<line class="st" x1="-400" y1="-112" x2="438" y2="-112"/>
+<line class="st" x1="-400" y1="-144" x2="438" y2="-144"/>
+<line class="st" x1="-400" y1="-176" x2="438" y2="-176"/>
+<line class="st" x1="-400" y1="-208" x2="438" y2="-208"/>
+<line class="st" x1="-400" y1="-240" x2="438" y2="-240"/>
+<line class="st" x1="-400" y1="-272" x2="438" y2="-272"/>
+<line class="st" x1="-400" y1="-304" x2="438" y2="-304"/>
+<line class="av" x1="40" y1="-400" x2="40" y2="1000"/>
+<line class="av" x1="220" y1="-400" x2="220" y2="1000"/>
+<line class="av" x1="330" y1="-400" x2="330" y2="1000"/>
+<line class="av" x1="430" y1="-400" x2="430" y2="1000"/>
+<polyline class="av" points="360,980 220,560 140,368 132,-400"/>
+<text class="lbl" x="210" y="444" transform="rotate(-90 210 444)">Amsterdam Ave</text>
+<text class="lbl" x="336" y="380" transform="rotate(-90 336 380)">Columbus Ave</text>
+<text class="lbl" x="146" y="240" transform="rotate(-90 146 240)">Broadway</text>
+<text class="lbl" x="240" y="331">W 79 St</text>
+<text class="lbl" x="240" y="171">W 84 St</text>
+<path class="route route--preview" d="M220,560 L220,176 L280,176"/>
+<path class="route route--live" id="route-live" d="M220,560 L220,176 L280,176"/>
+<g class="poi" data-at="0.12" transform="translate(234,496) rotate(29)"><circle r="6"/><text x="10" y="4" text-anchor="start">Andy's Deli</text></g>
+<g class="poi" data-at="0.36" transform="translate(234,410) rotate(29)"><circle r="6"/><text x="10" y="4" text-anchor="start">Blue Bottle</text></g>
+<g class="poi" data-at="0.7" transform="translate(206,272) rotate(29)"><circle r="6"/><text x="-10" y="4" text-anchor="end">The Gin Mill</text></g>
+<g class="poi" data-at="0.86" transform="translate(206,208) rotate(29)"><circle r="6"/><text x="-10" y="4" text-anchor="end">Hi Life</text></g>
+<g class="home-pin" transform="translate(280,176) rotate(29)"><rect x="-6" y="-30" width="52" height="22" rx="11"/><text x="20" y="-15" text-anchor="middle">Home</text><circle r="5"/></g>
+<g class="walker" id="walker" transform="translate(220,560)"><circle class="walker__halo" r="20"/><circle class="walker__dot" r="8"/></g>
+</g></svg>
+
+
+
+              <p class="map__deleted" id="map-deleted">Route deleted</p>
+            </div>
+            <div class="phone walk__phone" aria-hidden="true">
+              <div class="phone__stack">
+                <img class="is-on" data-phase="0" src="assets/final/home.jpg" width="616" height="1343" alt="">
+                <img data-phase="1" src="assets/final/start-walk.jpg" width="616" height="1343" alt="">
+                <img data-phase="2" src="assets/final/walking.jpg" width="616" height="1343" alt="">
+                <img data-phase="3" src="assets/final/home-safe.jpg" width="616" height="1343" alt="">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Modes (tabs) -->
+    <section class="modes" id="modes" aria-labelledby="modes-title" data-mode="nightwalk">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <h2 id="modes-title">Same friend, different nights.</h2>
+          <p class="section-sub">Every mode keeps the same layout. Only the tint and the tools change.</p>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Modes">
+          <button class="tab" role="tab" id="tab-nightwalk" aria-controls="panel-nightwalk" aria-selected="true" data-mode="nightwalk">Nightwalk</button>
+          <button class="tab" role="tab" id="tab-dating" aria-controls="panel-dating" aria-selected="false" tabindex="-1" data-mode="dating">Dating &amp; Nights Out</button>
+          <button class="tab" role="tab" id="tab-commute" aria-controls="panel-commute" aria-selected="false" tabindex="-1" data-mode="commute">Commute</button>
+          <button class="tab" role="tab" id="tab-traveling" aria-controls="panel-traveling" aria-selected="false" tabindex="-1" data-mode="traveling">Traveling</button>
+        </div>
+
+        <div class="mode-panel" role="tabpanel" id="panel-nightwalk" aria-labelledby="tab-nightwalk">
+          <div class="mode-panel__devices">
+            <figure class="phone"><img src="assets/final/start-walk.jpg" width="616" height="1343" loading="lazy" alt="Nightwalk route picker: 13 minutes via Amsterdam with 9 places open, or 12 minutes via Columbus, and who walks with her."></figure>
+            <figure class="watch"><img src="assets/final/watch-nightwalk.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Nightwalk: next check-in 4:32."></figure>
+          </div>
+          <div class="mode-panel__text">
+            <p class="mode-panel__num">01</p>
+            <h3>Nightwalk</h3>
+            <p>She picks the route and who walks with her. The busier way is suggested when more places along it are still open, and check-ins live on her wrist.</p>
+          </div>
+        </div>
+
+        <div class="mode-panel" role="tabpanel" id="panel-dating" aria-labelledby="tab-dating" hidden>
+          <div class="mode-panel__devices">
+            <figure class="phone"><img src="assets/final/night-out.jpg" width="616" height="1343" loading="lazy" alt="Dating and Nights Out: 'Lia knows who you're with', a check-in at 11:30, Call me away and Ride home options."></figure>
+            <figure class="watch"><img src="assets/final/watch-dating.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Dating and Nights Out: real-time location sharing."></figure>
+          </div>
+          <div class="mode-panel__text">
+            <p class="mode-panel__num">02</p>
+            <h3>Dating &amp; Nights Out</h3>
+            <p>Lia knows who she’s with. “Call me away” and a ride home Lia can see are one tap away.</p>
+          </div>
+        </div>
+
+        <div class="mode-panel" role="tabpanel" id="panel-commute" aria-labelledby="tab-commute" hidden>
+          <div class="mode-panel__devices">
+            <figure class="phone"><img src="assets/final/commute.jpg" width="616" height="1343" loading="lazy" alt="Commute in quiet mode: home by 6:42, on track, with the train leg from Penn Station to 79th Street."></figure>
+            <figure class="watch"><img src="assets/final/watch-commute.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Commute: route sharing."></figure>
+          </div>
+          <div class="mode-panel__text">
+            <p class="mode-panel__num">03</p>
+            <h3>Commute</h3>
+            <p>Quiet by default. Mom hears only if she leaves her usual way.</p>
+          </div>
+        </div>
+
+        <div class="mode-panel" role="tabpanel" id="panel-traveling" aria-labelledby="tab-traveling" hidden>
+          <div class="mode-panel__devices">
+            <figure class="phone"><img src="assets/final/traveling.jpg" width="616" height="1343" loading="lazy" alt="Traveling in Tokyo: 6 minutes to the hotel, police 110 and ambulance 119, and a help phrase in Japanese."></figure>
+            <figure class="watch"><img src="assets/final/watch-traveling.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Traveling: offline ready."></figure>
+          </div>
+          <div class="mode-panel__text">
+            <p class="mode-panel__num">04</p>
+            <h3>Traveling</h3>
+            <p>Local emergency numbers, a help phrase in Japanese, and a map that works offline.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · Quiet help: three demos on the real screens -->
+    <section class="quiet" id="quiet" aria-labelledby="quiet-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <h2 id="quiet-title">Help that doesn’t draw attention.</h2>
+          <p class="section-sub">Showing distress can make things worse. Try the three quiet ways on the real screens.</p>
+        </header>
+        <div class="trio">
+
+          <article class="demo demo--hold reveal">
+            <div class="phone">
+              <div class="screen">
+                <img src="assets/final/walking.jpg" width="616" height="1343" loading="lazy" alt="Walking screen: 8 minutes to home, with End walk and Hold for help buttons.">
+                <button class="hot hot--pill hot--invite" id="hold-btn" type="button" style="--hl:51.1%;--ht:88.2%;--hw:40.4%;--hh:6.1%" aria-describedby="hold-note">
+                  <span class="hot__fill" aria-hidden="true"></span><span class="sr-only">Hold for help</span>
+                </button>
+                <p class="toast" id="hold-toast" role="status"></p>
+              </div>
+            </div>
+            <h3>Hold for help</h3>
+            <p class="demo__note" id="hold-note">Press and hold it on the screen. A quick tap never counts.</p>
+            <p class="demo__also">On Apple Watch: double press the Digital Crown.</p>
+          </article>
+
+          <article class="demo demo--escalate reveal" id="clock">
+            <div class="phone phone--feature">
+              <div class="screen">
+                <div class="screen__scroll" id="esc-scroll">
+                  <img src="assets/final/escalation.jpg" width="616" height="1610" loading="lazy" alt="Escalation Protocol screen: Tier 1 silent notify when a check-in is missed, Tier 2 audio deterrent at 1:00, Tier 3 at 2:00, each with an I'm OK button, then Disarmed and resolved.">
+                  <span class="hl" id="esc-hl" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+            <h3>If she misses a check-in</h3>
+            <p class="demo__clock"><span id="clock-time">0:00</span><small>10× speed</small></p>
+            <div class="demo__actions">
+              <button class="btn btn--ghost" id="clock-start" type="button">Miss a check-in</button>
+              <button class="btn btn--ok" id="clock-ok" type="button" hidden>I’m OK</button>
+            </div>
+            <p class="sr-only" id="clock-status" aria-live="polite"></p>
+          </article>
+
+          <article class="demo demo--call reveal">
+            <div class="phone">
+              <div class="screen" id="call-screen" data-step="setup">
+                <div class="screen__scroll" id="call-scroll">
+                  <img src="assets/final/fake-setup.jpg" width="616" height="1624" loading="lazy" alt="Fake call setup: caller name, number, call delay and caller voice, with a Confirm setup button.">
+                  <span class="press" id="call-press" aria-hidden="true"></span>
+                </div>
+                <img class="call-shot" data-step="ring" src="assets/final/fake-incoming.jpg" width="616" height="1342" loading="lazy" alt="Incoming call from Dad with Decline and Accept buttons.">
+                <img class="call-shot" data-step="talk" src="assets/final/fake-call.jpg" width="616" height="1342" loading="lazy" alt="A video call with Dad in progress.">
+                <button class="hot hot--round hot--invite" id="call-accept" type="button" style="--hl:66.4%;--ht:71.4%;--hw:18.3%;--hh:8.35%" hidden><span class="sr-only">Accept the call</span></button>
+                <button class="hot hot--round" id="call-decline" type="button" style="--hl:14.9%;--ht:71.4%;--hw:18.3%;--hh:8.35%" hidden><span class="sr-only">Decline the call</span></button>
+                <button class="hot hot--round hot--invite" id="call-end" type="button" style="--hl:75.6%;--ht:76.9%;--hw:12%;--hh:5.5%" hidden><span class="sr-only">End the call</span></button>
+              </div>
+            </div>
+            <h3>Fake call</h3>
+            <p class="demo__note" id="call-note" aria-live="polite">A believable call gives her a reason to step away.</p>
+            <div class="demo__actions">
+              <button class="btn btn--ghost" id="call-start" type="button">Start a fake call</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · Privacy statement -->
+    <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap privacy__inner reveal">
+        <h2 id="privacy-title" class="privacy__statement">Location sharing is useful for a walk and risky as a habit. In SORA it <mark>starts when she walks</mark>, goes only to <mark>the circle she chose</mark>, and is <mark>deleted when she’s home</mark>.</h2>
+        <p class="privacy__note">Between walks, SORA shares nothing about where she is.</p>
+      </div>
+    </section>
+
+    <!-- 7 · After dark -->
+    <section class="dark" aria-labelledby="dark-title">
+      <div class="wrap dark__grid">
+        <div class="dark__copy reveal">
+          <p class="eyebrow eyebrow--dark">After dark</p>
+          <h2 id="dark-title">The same friend, after dark.</h2>
+          <p>A deep Midnight blue instead of alarm black. The layout, tints and actions stay where she expects them, so opening SORA never raises her pulse.</p>
+        </div>
+        <div class="dark__devices reveal">
+          <figure class="phone"><img src="assets/final/dark-home.jpg" width="616" height="1343" loading="lazy" alt="Home screen in the dark theme with the Walk me home button."></figure>
+          <figure class="phone phone--offset"><img src="assets/final/dark-walking.jpg" width="616" height="1343" loading="lazy" alt="Walking screen in the dark theme, 8 minutes to home."></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · Design language -->
+    <section class="language" aria-labelledby="language-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">Design language</p>
+          <h2 id="language-title">One layout. Four tints. Three colors that never change.</h2>
+        </header>
+        <div class="language__grid reveal">
+          <div class="language__col">
+            <h3>Mode tints</h3>
+            <ul class="swatches">
+              <li><span class="sw" style="--c:#DCD1F3"></span><b>Nightwalk</b><code>#DCD1F3</code></li>
+              <li><span class="sw" style="--c:#FAEEF0"></span><b>Dating &amp; Nights Out</b><code>#FAEEF0</code></li>
+              <li><span class="sw" style="--c:#E2F3F0"></span><b>Commute</b><code>#E2F3F0</code></li>
+              <li><span class="sw" style="--c:#F0EAF7"></span><b>Traveling</b><code>#F0EAF7</code></li>
+            </ul>
+          </div>
+          <div class="language__col">
+            <h3>Actions</h3>
+            <ul class="chips">
+              <li><span class="chip chip--start">Walk me home</span><small>Start · #5C74C4</small></li>
+              <li><span class="chip chip--help">Hold for help</span><small>Help · #BC4C54</small></li>
+              <li><span class="chip chip--ok">I’m OK</span><small>Stop · #04846C</small></li>
+            </ul>
+          </div>
+          <div class="language__col language__col--type">
+            <h3>Type</h3>
+            <p class="type-sample type-sample--head">Aa</p>
+            <p><b>Manrope</b> for headings</p>
+            <p class="type-sample type-sample--body">Aa</p>
+            <p><b>DM Sans</b> for text</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 · Recognition + what changed -->
+    <section class="recognition" id="recognition" aria-labelledby="recognition-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">Recognition</p>
+          <h2 id="recognition-title">Recognized by international design juries.</h2>
+        </header>
+        <ul class="award-row reveal">
+          <li><p class="award__name">Red Dot Award</p><p class="award__level">Winner</p><p class="award__meta">Brands &amp; Communication Design 2026<br>Wearable Companion System, Mobile User Interface Design</p><a class="award__link" href="https://www.red-dot.org/project/sora-92728" target="_blank" rel="noopener">View on red-dot.org</a></li>
+          <li><p class="award__name">MUSE Design Awards</p><p class="award__level">Silver</p><p class="award__meta">Winner</p></li>
+        </ul>
+
+        <div class="change reveal">
+          <h3 class="change__title">What changed since Red Dot 2026</h3>
+          <div class="change__pair">
+            <figure>
+              <div class="phone phone--sm"><img src="assets/final/2026-home.jpg" width="804" height="1748" loading="lazy" alt="2026 home screen: 'Whenever you're ready, we're here', the current location on a map, and recent paths."></div>
+              <figcaption><b>2026</b> A map of her location and a list of past paths.</figcaption>
+            </figure>
+            <figure>
+              <div class="phone phone--sm"><img src="assets/final/home.jpg" width="616" height="1343" loading="lazy" alt="Current home screen with one action, Walk me home, 13 minutes."></div>
+              <figcaption><b>Now</b> One action, “Walk me home”, with her circle named. Sharing starts only when she walks.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · Team -->
+    <section class="team" id="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <h2 id="team-title">Built by women, for women.</h2>
+          <p class="section-sub">Four designers, one brief: a friend who walks you home.</p>
+        </header>
+        <ul class="team__grid reveal">
+          <li>
+            <img src="team/yichun.jpg" alt="Yichun Liu" loading="lazy">
+            <div class="team__meta"><p><b>Yichun Liu</b><span>Design Lead</span></p><a href="https://www.linkedin.com/in/yichundesign/" aria-label="Yichun Liu on LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4V15.9c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.93h-4v-11Z"/></svg></a></div>
+          </li>
+          <li>
+            <img src="team/ziyi.jpg" alt="Ziyi Yan" loading="lazy">
+            <div class="team__meta"><p><b>Ziyi Yan</b><span>UX &amp; Product Strategy</span></p><a href="https://www.linkedin.com/in/ziyiii" aria-label="Ziyi Yan on LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4V15.9c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.93h-4v-11Z"/></svg></a></div>
+          </li>
+          <li>
+            <img src="team/qingwen.jpg" alt="Qingwen Zheng" loading="lazy">
+            <div class="team__meta"><p><b>Qingwen Zheng</b><span>UX Designer &amp; Researcher</span></p><a href="https://www.linkedin.com/in/alicezhenghz/" aria-label="Qingwen Zheng on LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4V15.9c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.93h-4v-11Z"/></svg></a></div>
+          </li>
+          <li>
+            <img src="team/fan.jpg" alt="Fan Yang" loading="lazy">
+            <div class="team__meta"><p><b>Fan Yang</b><span>Visual Designer</span></p><a href="https://www.linkedin.com/in/fan-y-140516262/" aria-label="Fan Yang on LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4V15.9c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.93h-4v-11Z"/></svg></a></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p class="footer__line">SORA does not surveil. It accompanies.</p>
+      <p class="footer__meta">SORA · 2026 · Named after <i>soror</i>, Latin for sister. <a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
