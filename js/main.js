@@ -1,4 +1,4 @@
-// SORA site: the walk scene, Hold for help demo, check-in clock, mode tabs,
+// SORA site: the walk scene, Hold for help demo, check-in timeline, mode tabs,
 // scroll reveals and nav state. No libraries.
 (function () {
   document.documentElement.classList.add('js');
@@ -129,64 +129,28 @@
     hold.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); release(); } });
   }
 
-  /* ---------- Demo 2 · Missed check-in, on the real Escalation Protocol screen ---------- */
-  var clock = $('#clock');
-  if (clock) {
-    var IMG_H = 1610;                                  // escalation.jpg height in px
-    var VIEW = 1343;                                    // visible screen height in the same px
-    var CARDS = { 1: [575, 850], 2: [862, 1125], 3: [1140, 1400], done: [1428, 1555] };
-    var SCROLL = { 1: 0, 2: 140, 3: IMG_H - VIEW, done: IMG_H - VIEW };
-    var LINES = {
-      1: 'Tier 1: her circle gets a silent ping with her live location.',
-      2: 'Tier 2: an audible prompt and a haptic pulse on her phone.',
-      3: 'Tier 3: SORA contacts emergency services.',
-      done: 'Disarmed. The cycle is complete.'
+  /* ---------- Missed check-in: the timeline plays once, "I'm OK" stops it at any step ---------- */
+  var esc = $('#esc');
+  if (esc) {
+    var escStart = $('#esc-start'), escOk = $('#esc-ok'), escStatus = $('#esc-status');
+    var escTimer = null;
+    var SAY = {
+      1: '0:00. Her circle knows. Tap “I’m OK” to stop it.',
+      2: '1:00. Her phone asks her. Tap “I’m OK” to stop it.',
+      3: '2:00. Emergency services are one tap away.',
+      ok: 'Stopped. Nothing else happens.'
     };
-    var scrollEl = $('#esc-scroll'), hl = $('#esc-hl'), cTime = $('#clock-time'), cStatus = $('#clock-status');
-    var startBtn = $('#clock-start'), okBtn = $('#clock-ok');
-    var SPEED = 10, END = 120, raf = null, t0 = 0, tier = null;
-    var fmt = function (s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
-    var show = function (key) {
-      if (key === tier) return;
-      tier = key;
-      var c = CARDS[key];
-      hl.style.setProperty('--ht', (c[0] / IMG_H * 100).toFixed(2) + '%');
-      hl.style.setProperty('--hh', ((c[1] - c[0]) / IMG_H * 100).toFixed(2) + '%');
-      scrollEl.style.transform = 'translateY(' + (-SCROLL[key] / IMG_H * 100).toFixed(2) + '%)';
-      clock.setAttribute('data-tier', String(key));
-      cStatus.textContent = LINES[key];
+    var escShow = function (key) { esc.setAttribute('data-step', key); escStatus.textContent = SAY[key]; };
+    var escRun = function (n) {
+      escShow(String(n));
+      if (n < 3) escTimer = setTimeout(function () { escRun(n + 1); }, 2600);
+      else { escTimer = null; escStart.textContent = 'Play it again'; }
     };
-    var stop = function () {
-      cancelAnimationFrame(raf);
-      okBtn.hidden = true;
-      startBtn.hidden = false;
-      startBtn.textContent = 'Run it again';
-    };
-    var frame = function (now) {
-      var sim = Math.min(END, ((now - t0) / 1000) * SPEED);
-      cTime.textContent = fmt(sim);
-      show(sim < 60 ? 1 : sim < END ? 2 : 3);
-      if (sim >= END) { stop(); return; }
-      raf = requestAnimationFrame(frame);
-    };
-    startBtn.addEventListener('click', function () {
-      tier = null;
-      clock.classList.add('is-active');
-      cTime.textContent = '0:00';
-      startBtn.hidden = true;
-      okBtn.hidden = false;
-      okBtn.focus();
-      t0 = performance.now();
-      raf = requestAnimationFrame(frame);
-    });
-    okBtn.addEventListener('click', function () {
-      stop();
-      show('done');
-      startBtn.focus();
-    });
+    escStart.addEventListener('click', function () { clearTimeout(escTimer); escRun(1); });
+    escOk.addEventListener('click', function () { clearTimeout(escTimer); escTimer = null; escShow('ok'); escStart.textContent = 'Play it again'; });
   }
 
-  /* ---------- Demo 3 · Fake call: setup, incoming call, on the call ---------- */
+  /* ---------- Demo 2 · Fake call: setup, incoming call, on the call ---------- */
   var callScreen = $('#call-screen');
   if (callScreen) {
     var callScroll = $('#call-scroll'), pressEl = $('#call-press'), callNote = $('#call-note');
