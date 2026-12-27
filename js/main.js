@@ -1,4 +1,4 @@
-// SORA site: the walk scene, Hold for help demo,
+// SORA site: films of the app, the walk scene,
 // scroll reveals and nav state. No libraries.
 (function () {
   document.documentElement.classList.add('js');
@@ -14,23 +14,21 @@
     box.scrollTo({ left: box.scrollLeft + (r.left - b.left) - (b.width - r.width) / 2, behavior: calm ? 'auto' : 'smooth' });
   };
 
-  /* ---------- Hero: the real app walks home. Still with reduced motion, a tap pauses it ---------- */
-  var film = $('#hero-video'), filmBtn = $('#hero-pause');
-  if (film && filmBtn) {
-    var wants = !calm, seen = true;
-    var filmRun = function () {
+  /* ---------- Films of the real app: they play in view. Still with reduced motion, a tap pauses ---------- */
+  $$('.screen video').forEach(function (film) {
+    var btn = $('.film-pause', film.parentNode);
+    var wants = !calm, seen = !('IntersectionObserver' in window);
+    var run = function () {
       if (wants && seen) { var p = film.play(); if (p && p.catch) p.catch(function () {}); } else film.pause();
-      filmBtn.setAttribute('aria-label', wants ? 'Pause the animation' : 'Play the animation');
-      filmBtn.classList.toggle('is-paused', !wants);
+      btn.setAttribute('aria-label', wants ? 'Pause the animation' : 'Play the animation');
+      btn.classList.toggle('is-paused', !wants);
     };
-    filmBtn.addEventListener('click', function () { wants = !wants; filmRun(); });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) { seen = e[0].isIntersecting; filmRun(); }, { threshold: 0.15 }).observe(film);
-    }
-    filmRun();
-  }
+    btn.addEventListener('click', function () { wants = !wants; run(); });
+    if (!seen) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; run(); }, { threshold: 0.15 }).observe(film);
+    run();
+  });
 
-  /* ---------- The walk: scroll or drag moves Mei up Amsterdam Ave ---------- */
+  /* ---------- The walk: scroll or drag moves her up Amsterdam Ave ---------- */
   var walk = $('#walk');
   var route = $('#route-live');
   if (walk && route && route.getTotalLength) {
@@ -44,7 +42,7 @@
     var captions = $$('.walk__captions p');
     var shots = $$('.phone__stack img');
     var pois = $$('.poi');
-    var chips = ['Only you can see you', 'Mom & Lia walk with you', 'Mom & Lia can see you', 'Mom & Lia can’t see you now'];
+    var chips = ['Only you can see you', 'Your circle walks with you', 'Your circle can see you', 'Your circle can’t see you now'];
     var shares = ['off', 'off', 'on', 'ended'];
     var places = ['at West 72nd Street', 'choosing the route', 'walking up Amsterdam Avenue', 'home, route deleted'];
     var lastPhase = -1;
@@ -108,70 +106,6 @@
     window.addEventListener('pointerup', function () { dragging = false; });
 
     render(progress());
-  }
-
-  /* ---------- Demo 1 · Hold for help, on the real walking screen ---------- */
-  var hold = $('#hold-btn');
-  if (hold) {
-    var toast = $('#hold-toast');
-    var holdTimer = null, toastTimer = null, held = false;
-    var say = function (msg, ms) {
-      clearTimeout(toastTimer);
-      toast.textContent = msg;
-      toast.classList.add('is-on');
-      toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, ms);
-    };
-    var press = function () {
-      if (held) return;
-      hold.classList.add('is-holding');
-      holdTimer = setTimeout(function () {
-        held = true;
-        hold.classList.remove('is-holding');
-        hold.classList.add('is-done');
-        say('Held on purpose. That’s how SORA knows she means it.', 3000);
-        setTimeout(function () { held = false; hold.classList.remove('is-done'); }, 3000);
-      }, 1500);
-    };
-    var release = function () {
-      if (held || !hold.classList.contains('is-holding')) return;
-      clearTimeout(holdTimer);
-      hold.classList.remove('is-holding');
-      say('Let go early. Nothing happens.', 2000);
-    };
-    hold.addEventListener('pointerdown', function (e) { e.preventDefault(); press(); });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { hold.addEventListener(ev, release); });
-    hold.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    hold.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); press(); } });
-    hold.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); release(); } });
-  }
-
-  /* ---------- Demo 2 · Fake call: setup, incoming call, on the call ---------- */
-  var callScreen = $('#call-screen');
-  if (callScreen) {
-    var callScroll = $('#call-scroll'), pressEl = $('#call-press'), callNote = $('#call-note');
-    var callStart = $('#call-start'), accept = $('#call-accept'), decline = $('#call-decline'), end = $('#call-end');
-    var NOTES = {
-      setup: 'A believable call gives her a reason to step away.',
-      ring: 'Dad is calling. Answer it, like any other call.',
-      talk: 'To anyone nearby, she’s just on a call.'
-    };
-    var step = function (s) {
-      callScreen.setAttribute('data-step', s);
-      callNote.textContent = NOTES[s];
-      accept.hidden = decline.hidden = s !== 'ring';
-      end.hidden = s !== 'talk';
-      callStart.disabled = s !== 'setup';
-      if (s === 'setup') callScroll.style.transform = '';
-    };
-    callStart.addEventListener('click', function () {
-      callStart.disabled = true;
-      callScroll.style.transform = 'translateY(' + (-(1624 - 1343) / 1624 * 100).toFixed(2) + '%)';
-      setTimeout(function () { pressEl.classList.add('is-on'); }, 550);
-      setTimeout(function () { pressEl.classList.remove('is-on'); step('ring'); accept.focus(); }, 900);
-    });
-    accept.addEventListener('click', function () { step('talk'); end.focus(); });
-    decline.addEventListener('click', function () { step('setup'); callStart.textContent = 'Try it again'; callStart.focus(); });
-    end.addEventListener('click', function () { step('setup'); callStart.textContent = 'Try it again'; callStart.focus(); });
   }
 
   /* ---------- Scroll reveals: fade up once, 12px, 0.4s ---------- */

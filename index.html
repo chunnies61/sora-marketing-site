@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SORA: the sister who walks you home</title>
-  <meta name="description" content="SORA is a safety companion for iPhone and Apple Watch. She shares her walk with the circle she chose, and sharing ends at her door. Red Dot Award 2026 winner.">
+  <meta name="description" content="SORA is a safety companion for iPhone and Apple Watch. She shares her walk with the people she chose, and sharing ends at her door. Red Dot winner 2026.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="SORA: the sister who walks you home">
   <meta property="og:description" content="A safety companion for iPhone and Apple Watch. Sharing starts when she walks and ends at her door.">
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=e6b4a83d">
+  <link rel="stylesheet" href="css/style.css?v=66b4e526">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -57,12 +57,12 @@
         <div class="hero__devices">
           <figure class="phone hero__app">
             <div class="screen">
-              <video id="hero-video" muted loop playsinline preload="auto" width="620" height="1342" poster="assets/app/walk-home.jpg" src="assets/app/start-walk.mp4" aria-label="The SORA app: she taps Walk me home, sees her route with Mom and Lia, and starts walking."></video>
-              <button class="hero__pause" id="hero-pause" type="button" aria-label="Pause the animation"></button>
+              <video muted loop playsinline preload="auto" width="620" height="1342" poster="assets/app/walk-home.jpg" src="assets/app/start-walk.mp4" aria-label="The SORA app: she taps Walk me home, sees her route and who walks with her, and starts walking."></video>
+              <button class="film-pause" type="button" aria-label="Pause the animation"></button>
             </div>
           </figure>
           <figure class="phone hero__second">
-            <img src="assets/app/home-safe.jpg" width="620" height="1342" alt="The SORA app after the walk: Home safe, 10:42 PM, 13 minutes with Mom and Lia, route deleted.">
+            <img src="assets/app/home-safe.jpg" width="620" height="1342" alt="The SORA app after the walk: Home safe at 10:42 PM after 13 minutes, route deleted.">
           </figure>
         </div>
       </div>
@@ -74,7 +74,7 @@
         <div class="reveal">
           <p class="eyebrow">How it started</p>
           <h2 id="problem-title" class="problem__statement">Only <span class="num">29%</span> of women in New York are satisfied with transit safety.</h2>
-          <p class="problem__turn">Women already look out for each other. SORA turns “text me when you’re home” into one companion for the whole walk.</p>
+          <p class="problem__turn">Women already look out for each other. SORA turns “text me when you’re home” into company for the whole walk.</p>
           <p class="source"><a href="https://opinium.com/new-york-city-public-transit" target="_blank" rel="noopener">Opinium, New York City Public Transit</a></p>
         </div>
         <ul class="facts reveal">
@@ -91,19 +91,19 @@
         <div class="wrap walk__grid">
           <div class="walk__copy">
             <p class="eyebrow">One walk, start to finish</p>
-            <h2 id="walk-title">Mei leaves a gig at 72nd Street. Home is 13 minutes away.</h2>
+            <h2 id="walk-title">It’s late. Home is 13 minutes away.</h2>
             <p class="walk__clock"><span id="walk-time">10:29</span> <small>PM</small></p>
             <div class="walk__captions" aria-live="polite">
-              <p data-phase="0">One tap: <b>Walk me home</b>. Until she starts, only she can see herself on the map.</p>
-              <p data-phase="1">She takes the busier way, with 9 places still open, and picks who walks with her: Mom and Lia.</p>
-              <p data-phase="2">Mom and Lia see her route until she’s home. Check-ins, messages and Hold for help sit in one panel.</p>
-              <p data-phase="3"><b>Home safe.</b> Sharing ends by itself and the route is deleted. Mom sends love back.</p>
+              <p data-phase="0">One tap on <b>Walk me home</b>. Until she starts, nobody else sees her.</p>
+              <p data-phase="1">She takes the busier way, where 9 places are still open, and picks who walks with her.</p>
+              <p data-phase="2">Mom and her sister see her route until she’s home. Check-ins, messages and Hold for help stay in one place.</p>
+              <p data-phase="3"><b>Home safe.</b> Sharing ends by itself and the route is deleted. One tap sends love back.</p>
             </div>
             <div class="scrub">
               <label class="sr-only" for="walk-scrub">Walk progress</label>
               <span class="scrub__end"><i class="scrub__dot" aria-hidden="true"></i>72 St</span>
               <input type="range" id="walk-scrub" min="0" max="1000" value="0" step="1" aria-valuetext="10:29 PM, at West 72nd Street">
-              <span class="scrub__end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.81944 7.20818C7.72827 4.28816 9.18269 2.82814 10.9319 2.49746C11.6377 2.36402 12.3623 2.36402 13.0681 2.49746C14.8173 2.82814 16.2717 4.28816 19.1806 7.20818C20.2758 8.30763 20.8234 8.85735 21.1741 9.5232C21.3186 9.7976 21.4372 10.0848 21.5285 10.3812C21.75 11.1004 21.75 11.8764 21.75 13.4282V18.5C21.75 20.2949 20.2949 21.75 18.5 21.75C16.7051 21.75 15.25 20.2949 15.25 18.5V17.3875C15.25 15.5926 13.7949 14.1375 12 14.1375C10.2051 14.1375 8.75 15.5926 8.75 17.3875V18.5C8.75 20.2949 7.29493 21.75 5.5 21.75C3.70507 21.75 2.25 20.2949 2.25 18.5V13.4282C2.25 11.8764 2.25 11.1004 2.47151 10.3812C2.56279 10.0848 2.68144 9.7976 2.82594 9.5232C3.17659 8.85735 3.7242 8.30763 4.81944 7.20818Z"/></svg>Home</span>
+              <span class="scrub__end"><i class="scrub__dot" aria-hidden="true"></i>Home</span>
             </div>
           </div>
           <div class="walk__visual">
@@ -201,82 +201,65 @@
           <p class="eyebrow">2026 to now</p>
           <h2 id="change-title">What changed since Red Dot 2026</h2>
           <dl class="change__why">
-            <div><dt>What changed</dt><dd>The greeting, the address and the list of paths made way for one button, with who comes along, who can see her and how long it takes right around it.</dd></div>
-            <div><dt>Why</dt><dd>The 2026 home told her where she was. She already knew that. Before a walk at night she wants to know who is with her.</dd></div>
+            <div><dt>What changed</dt><dd>One button replaced the greeting, the address and the list of past paths. Around it: who comes along, who can see her and how long it takes.</dd></div>
+            <div><dt>Why</dt><dd>She already knows where she is. Before a walk at night, she wants to know who is with her.</dd></div>
           </dl>
         </div>
         <div class="change__pair reveal">
           <figure>
             <div class="phone"><img src="assets/final/2026-home.jpg" width="804" height="1748" loading="lazy" alt="2026 home screen: 'Whenever you're ready, we're here', the current location on a map, and recent paths."></div>
-            <figcaption><b>2026</b> A map of her location and a list of past paths.</figcaption>
+            <figcaption><b>2026</b> Her location on a map and a list of past paths.</figcaption>
           </figure>
           <figure>
             <div class="phone"><img src="assets/app/walk-home.jpg" width="620" height="1342" loading="lazy" alt="Current home screen with one action, Walk me home, 13 minutes."></div>
-            <figcaption><b>Now</b> One action, “Walk me home”, with her circle named. Sharing starts only when she walks.</figcaption>
+            <figcaption><b>Now</b> One button, with her circle right below it. Sharing starts when she walks.</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- 5 · Quiet help: two demos on the real screens -->
+    <!-- 5 · Quiet help: two films of the real app -->
     <section class="quiet" id="quiet" data-nav="features" aria-labelledby="quiet-title">
       <div class="wrap">
         <header class="section-head reveal">
           <h2 id="quiet-title">Help that doesn’t draw attention.</h2>
-          <p class="section-sub">Showing distress can make things worse. Try two quiet ways on the real screens.</p>
+          <p class="section-sub">Showing distress can make things worse. To anyone watching, she is just using her phone.</p>
         </header>
         <div class="duo">
-
-          <article class="demo demo--hold reveal">
-            <div class="phone">
+          <article class="demo reveal">
+            <figure class="phone">
               <div class="screen">
-                <img src="assets/final/walking.jpg" width="616" height="1343" loading="lazy" alt="Walking screen: 8 minutes to home, with End walk and Hold for help buttons.">
-                <button class="hot hot--pill hot--invite" id="hold-btn" type="button" style="--hl:51.1%;--ht:88.2%;--hw:40.4%;--hh:6.1%" aria-describedby="hold-note">
-                  <span class="hot__fill" aria-hidden="true"></span><span class="sr-only">Hold for help</span>
-                </button>
-                <p class="toast" id="hold-toast" role="status"></p>
+                <video muted loop playsinline preload="none" width="620" height="1342" poster="assets/app/hold-for-help.jpg" src="assets/app/hold-for-help.mp4" aria-label="The SORA app: she holds Hold for help while it counts from 3 to 1. The next screen shows that Mom knows, and then that Mom is on it."></video>
+                <button class="film-pause" type="button" aria-label="Pause the animation"></button>
               </div>
-            </div>
+            </figure>
             <div class="demo__text">
-            <h3>Hold for help</h3>
-            <p class="demo__note" id="hold-note">Press and hold it on the screen. A quick tap never counts.</p>
-            <p class="demo__also">On Apple Watch: double press the Digital Crown.</p>
+              <h3>Hold for help</h3>
+              <p class="demo__note">She holds the button for 3 seconds. Her circle gets a quiet alert with her location, and her phone stays silent.</p>
             </div>
           </article>
-
-          <article class="demo demo--call reveal">
-            <div class="phone">
-              <div class="screen" id="call-screen" data-step="setup">
-                <div class="screen__scroll" id="call-scroll">
-                  <img src="assets/final/fake-setup.jpg" width="616" height="1624" loading="lazy" alt="Fake call setup: caller name, number, call delay and caller voice, with a Confirm setup button.">
-                  <span class="press" id="call-press" aria-hidden="true"></span>
-                </div>
-                <img class="call-shot" data-step="ring" src="assets/final/fake-incoming.jpg" width="616" height="1342" loading="lazy" alt="Incoming call from Dad with Decline and Accept buttons.">
-                <img class="call-shot" data-step="talk" src="assets/final/fake-call.jpg" width="616" height="1342" loading="lazy" alt="A video call with Dad in progress.">
-                <button class="hot hot--round hot--invite" id="call-accept" type="button" style="--hl:66.4%;--ht:71.4%;--hw:18.3%;--hh:8.35%" hidden><span class="sr-only">Accept the call</span></button>
-                <button class="hot hot--round" id="call-decline" type="button" style="--hl:14.9%;--ht:71.4%;--hw:18.3%;--hh:8.35%" hidden><span class="sr-only">Decline the call</span></button>
-                <button class="hot hot--round hot--invite" id="call-end" type="button" style="--hl:75.6%;--ht:76.9%;--hw:12%;--hh:5.5%" hidden><span class="sr-only">End the call</span></button>
+          <article class="demo reveal">
+            <figure class="phone">
+              <div class="screen">
+                <video muted loop playsinline preload="none" width="620" height="1342" poster="assets/app/fake-call.jpg" src="assets/app/fake-call.mp4" aria-label="The SORA app: she taps the phone button during her walk. Dad seems to be calling, and she answers."></video>
+                <button class="film-pause" type="button" aria-label="Pause the animation"></button>
               </div>
-            </div>
+            </figure>
             <div class="demo__text">
-            <h3>Fake call</h3>
-            <p class="demo__note" id="call-note" aria-live="polite">A believable call gives her a reason to step away.</p>
-            <div class="demo__actions">
-              <button class="btn btn--ghost" id="call-start" type="button">Start a fake call</button>
-            </div>
+              <h3>Fake call</h3>
+              <p class="demo__note">A call gives her a reason to step away. She picks who calls, and when.</p>
             </div>
           </article>
-
         </div>
       </div>
     </section>
 
-    <!-- 6 · Modes (tabs) -->
+    <!-- 6 · Modes, all four at once -->
     <section class="modes" id="modes" data-nav="modes" aria-labelledby="modes-title">
       <div class="wrap">
         <header class="section-head reveal">
           <h2 id="modes-title">Same sister, different nights.</h2>
-          <p class="section-sub">Every mode keeps the same layout. Only the tint and the tools change.</p>
+          <p class="section-sub">Every mode keeps the same layout. Only the color and the tools change.</p>
         </header>
 
         <ul class="mode-list">
@@ -286,15 +269,15 @@
               <figure class="watch"><img src="assets/final/watch-nightwalk.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Nightwalk: next check-in 4:32."></figure>
             </div>
             <h3>Nightwalk</h3>
-            <p>She picks the route and who walks with her. The busier way is suggested when more places along it are still open, and check-ins live on her wrist.</p>
+            <p>She picks the route and who walks with her. SORA suggests the way with more places still open.</p>
           </li>
           <li class="mode mode--dating reveal">
             <div class="mode__devices">
-              <figure class="phone"><img src="assets/final/night-out.jpg" width="616" height="1343" loading="lazy" alt="Dating and Nights Out: 'Lia knows who you're with', a check-in at 11:30, Call me away and Ride home options."></figure>
+              <figure class="phone"><img src="assets/final/night-out.jpg" width="616" height="1343" loading="lazy" alt="Dating and Nights Out: her circle knows who she is with, a check-in at 11:30, Call me away and Ride home options."></figure>
               <figure class="watch"><img src="assets/final/watch-dating.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Dating and Nights Out: real-time location sharing."></figure>
             </div>
             <h3>Dating &amp; Nights Out</h3>
-            <p>Lia knows who she’s with. “Call me away” and a ride home Lia can see are one tap away.</p>
+            <p>Her sister knows who she’s with. A call to get away or a ride home is one tap away.</p>
           </li>
           <li class="mode mode--commute reveal">
             <div class="mode__devices">
@@ -302,7 +285,7 @@
               <figure class="watch"><img src="assets/final/watch-commute.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Commute: route sharing."></figure>
             </div>
             <h3>Commute</h3>
-            <p>Quiet by default. Mom hears only if she leaves her usual way.</p>
+            <p>Quiet by default. Mom only gets an alert when the trip leaves its usual way.</p>
           </li>
           <li class="mode mode--traveling reveal">
             <div class="mode__devices">
@@ -310,7 +293,7 @@
               <figure class="watch"><img src="assets/final/watch-traveling.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Traveling: offline ready."></figure>
             </div>
             <h3>Traveling</h3>
-            <p>Local emergency numbers, a help phrase in Japanese, and a map that works offline.</p>
+            <p>Local emergency numbers, a help phrase in the local language, and a map that works offline.</p>
           </li>
         </ul>
       </div>
@@ -322,7 +305,7 @@
         <div class="dark__copy reveal">
           <p class="eyebrow eyebrow--dark">After dark</p>
           <h2 id="dark-title">The same sister, after dark.</h2>
-          <p>A deep Midnight blue instead of alarm black. The layout, tints and actions stay where she expects them, so opening SORA never raises her pulse.</p>
+          <p>Deep blue instead of black. Every button stays where she expects it, and the screen stays easy on her eyes.</p>
         </div>
         <div class="dark__devices reveal">
           <figure class="phone"><img src="assets/final/dark-home.jpg" width="616" height="1343" loading="lazy" alt="Home screen in the dark theme with the Walk me home button."></figure>
@@ -340,10 +323,10 @@
           <p class="section-sub">Each mode has its own color, so she can tell at a glance which one is on.</p>
         </header>
         <ul class="atmos reveal">
-          <li><span class="atmos__swatch g-night"></span><h3>Nightwalk</h3><code>#6688FF → #CAFDFF</code><p>Dusk blue softening into streetlight. Cool and alert.</p></li>
-          <li><span class="atmos__swatch g-date"></span><h3>Dating &amp; Nights Out</h3><code>#FFA6CA → #FEF5E3</code><p>Rose fading into candlelight. Warm, but still awake.</p></li>
-          <li><span class="atmos__swatch g-commute"></span><h3>Commute</h3><code>#6CD2F0 → #C3FFF6</code><p>A clear morning sky for the most ordinary trip.</p></li>
-          <li><span class="atmos__swatch g-travel"></span><h3>Traveling</h3><code>#95A7FA → #EDD1FA</code><p>The hour between two time zones, calm in a new place.</p></li>
+          <li><span class="atmos__swatch g-night"></span><h3>Nightwalk</h3><code>#6688FF → #CAFDFF</code><p>Dusk blue, fading into streetlight.</p></li>
+          <li><span class="atmos__swatch g-date"></span><h3>Dating &amp; Nights Out</h3><code>#FFA6CA → #FEF5E3</code><p>Rose, fading into candlelight.</p></li>
+          <li><span class="atmos__swatch g-commute"></span><h3>Commute</h3><code>#6CD2F0 → #C3FFF6</code><p>The clear sky of an ordinary morning.</p></li>
+          <li><span class="atmos__swatch g-travel"></span><h3>Traveling</h3><code>#95A7FA → #EDD1FA</code><p>Soft violet for a new time zone.</p></li>
         </ul>
         <div class="system reveal">
           <div class="panel">
@@ -351,7 +334,7 @@
             <p>They mean the same in every mode, so she learns the buttons once.</p>
             <ul class="panel__chips">
               <li><span class="chip chip--start">Walk me home</span>Indigo to act</li>
-              <li><span class="chip chip--help">Hold for help</span>Coral to escalate</li>
+              <li><span class="chip chip--help">Hold for help</span>Coral to get help</li>
               <li><span class="chip chip--ok">I’m OK</span>Green to confirm</li>
             </ul>
           </div>
@@ -359,7 +342,7 @@
             <h3>Two typefaces</h3>
             <div class="panel__type">
               <p><span class="aa aa--head">Aa</span><b>Manrope</b> Headings. Firm and friendly.</p>
-              <p><span class="aa">Aa</span><b>DM Sans</b> Text. Easy to read at a glance.</p>
+              <p><span class="aa">Aa</span><b>DM Sans</b> Text. Clear at small sizes.</p>
             </div>
           </div>
         </div>
@@ -406,6 +389,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=e6b4a83d" defer></script>
+  <script src="js/main.js?v=66b4e526" defer></script>
 </body>
 </html>
