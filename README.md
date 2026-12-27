@@ -1,6 +1,6 @@
 # SORA
 
-The website of SORA, the friend who walks you home.
+The website of SORA, the sister who walks you home.
 
 SORA is by Yichun Liu, Ziyi Yan, Qingwen Zheng and Fan Yang. The first version of this page was made by Ziyi Yan.
 
