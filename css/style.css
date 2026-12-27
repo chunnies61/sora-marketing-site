@@ -306,8 +306,8 @@ html.js .poi.is-passed { opacity: 1; }
 .mode p { margin-top: 8px; font-size: 16px; color: var(--ink-2); }
 /* the watch lies on the phone's lower right corner, always on top of it. Sizes follow the card */
 .mode__devices { display: flex; align-items: flex-end; justify-content: center; padding: 28px 0 40px; border-radius: var(--radius-l); background: linear-gradient(135deg, var(--m1) 0%, var(--m2) 55%, var(--m3) 100%); }
-.mode__devices .phone { --w: 176px; --w: min(76cqi, 250px); }
-.mode__devices .watch { --w: 70px; --w: min(29cqi, 98px); z-index: 1; margin-left: calc(var(--w) * -0.62); margin-bottom: -16px; }
+.mode__devices .phone { --w: 156px; --w: min(67cqi, 220px); }
+.mode__devices .watch { --w: 63px; --w: min(27cqi, 90px); z-index: 1; margin-left: calc(var(--w) * -0.62); margin-bottom: -16px; }
 
 /* ---------- 6 · quiet help (two films of the app) ---------- */
 .quiet { padding: var(--section-pad) 0; }
