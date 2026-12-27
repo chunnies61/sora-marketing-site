@@ -291,11 +291,11 @@ html.js .poi.is-passed { opacity: 1; }
 .modes {
   --m1: #C3D1FF; --m2: #D3E9FF; --m3: #E3FBFF;
   padding: calc(var(--section-pad) + 40px) 0 calc(var(--section-pad) + var(--sheet));
-  background:
-    linear-gradient(180deg, var(--bg) 0, rgba(252, 251, 255, 0) 280px),
-    linear-gradient(135deg, var(--m1) 0%, var(--m2) 55%, var(--m3) 100%);
+  position: relative; isolation: isolate;
   transition: --m1 0.4s var(--ease), --m2 0.4s var(--ease), --m3 0.4s var(--ease);
 }
+/* the tint fades in through a mask, so no edge shows where the sections meet */
+.modes::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(135deg, var(--m1) 0%, var(--m2) 55%, var(--m3) 100%); -webkit-mask-image: linear-gradient(180deg, transparent, #000 280px); mask-image: linear-gradient(180deg, transparent, #000 280px); }
 .modes[data-mode="dating"] { --m1: #FFCADF; --m2: #FFDFE5; --m3: #FEF5E3; }
 .modes[data-mode="commute"] { --m1: #B9E9F8; --m2: #CBF3F7; --m3: #DFFFF9; }
 .modes[data-mode="traveling"] { --m1: #CBD4FD; --m2: #DDDAFD; --m3: #F5E3FC; }
@@ -419,11 +419,9 @@ html.js .mode-panel:not([hidden]) { animation: panel-in var(--dur) var(--ease); 
 
 /* ---------- 4 · what changed (before/after) ---------- */
 .change {
-  padding: var(--section-pad) 0;
-  background:
-    linear-gradient(180deg, rgba(252, 251, 255, 0) calc(100% - 240px), var(--bg) 100%),
-    linear-gradient(135deg, #FBEFF6 0%, #F6E4FB 40%, #DDE6FF 100%);
+  position: relative; isolation: isolate; padding: var(--section-pad) 0;
 }
+.change::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #FBEFF6 0, rgba(251, 239, 246, 0) 320px), linear-gradient(135deg, #FBEFF6 0%, #F6E4FB 40%, #DDE6FF 100%); -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 240px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 240px), transparent); }
 .change__grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
 .change__why { display: grid; gap: 20px; margin: 28px 0 0; }
 .change__why dt { font: 600 17px/1.3 var(--font-head); color: var(--ink); }
@@ -453,11 +451,9 @@ html.js .mode-panel:not([hidden]) { animation: panel-in var(--dur) var(--ease); 
 
 /* ---------- footer ---------- */
 .footer {
-  padding: clamp(96px, 12vw, 176px) 0 48px;
-  background:
-    linear-gradient(180deg, var(--bg) 0%, rgba(252, 251, 255, 0) 60%),
-    linear-gradient(90deg, #C9D6FF 0%, #DCCBFA 34%, #FFCBDD 68%, #FFE6D6 100%);
+  position: relative; isolation: isolate; padding: clamp(96px, 12vw, 176px) 0 48px;
 }
+.footer::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #C9D6FF 0%, #DCCBFA 34%, #FFCBDD 68%, #FFE6D6 100%); -webkit-mask-image: linear-gradient(180deg, transparent, #000 60%); mask-image: linear-gradient(180deg, transparent, #000 60%); }
 .footer__line { font-family: var(--font-head); font-weight: 600; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); }
 .footer__end { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-top: 40px; }
 .footer__meta { font-size: 14px; color: var(--ink-2); }
