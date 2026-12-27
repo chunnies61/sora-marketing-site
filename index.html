@@ -26,7 +26,8 @@
       <a class="nav__brand" href="#top" aria-label="SORA home">
         <img src="assets/devices/logo.png" alt="SORA" width="78" height="42">
       </a>
-      <nav class="nav__links" aria-label="Sections">
+      <button class="nav__menu" id="nav-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+      <nav class="nav__links" id="nav-links" aria-label="Sections">
         <a href="#start">How it started</a>
         <a href="#features">Features</a>
         <a href="#modes">Modes</a>
@@ -271,67 +272,47 @@
     </section>
 
     <!-- 6 · Modes (tabs) -->
-    <section class="modes" id="modes" data-nav="modes" aria-labelledby="modes-title" data-mode="nightwalk">
+    <section class="modes" id="modes" data-nav="modes" aria-labelledby="modes-title">
       <div class="wrap">
         <header class="section-head reveal">
           <h2 id="modes-title">Same sister, different nights.</h2>
           <p class="section-sub">Every mode keeps the same layout. Only the tint and the tools change.</p>
         </header>
 
-        <div class="tabs" role="tablist" aria-label="Modes">
-          <button class="tab" role="tab" id="tab-nightwalk" aria-controls="panel-nightwalk" aria-selected="true" data-mode="nightwalk">Nightwalk</button>
-          <button class="tab" role="tab" id="tab-dating" aria-controls="panel-dating" aria-selected="false" tabindex="-1" data-mode="dating">Dating &amp; Nights Out</button>
-          <button class="tab" role="tab" id="tab-commute" aria-controls="panel-commute" aria-selected="false" tabindex="-1" data-mode="commute">Commute</button>
-          <button class="tab" role="tab" id="tab-traveling" aria-controls="panel-traveling" aria-selected="false" tabindex="-1" data-mode="traveling">Traveling</button>
-        </div>
-
-        <div class="mode-panel" role="tabpanel" id="panel-nightwalk" aria-labelledby="tab-nightwalk">
-          <div class="mode-panel__devices">
-            <figure class="phone"><img src="assets/final/start-walk.jpg" width="616" height="1343" loading="lazy" alt="Nightwalk route picker: 13 minutes via Amsterdam with 9 places open, or 12 minutes via Columbus, and who walks with her."></figure>
-            <figure class="watch"><img src="assets/final/watch-nightwalk.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Nightwalk: next check-in 4:32."></figure>
-          </div>
-          <div class="mode-panel__text">
-            <p class="mode-panel__num">01</p>
+        <ul class="mode-list">
+          <li class="mode mode--nightwalk reveal">
             <h3>Nightwalk</h3>
             <p>She picks the route and who walks with her. The busier way is suggested when more places along it are still open, and check-ins live on her wrist.</p>
-          </div>
-        </div>
-
-        <div class="mode-panel" role="tabpanel" id="panel-dating" aria-labelledby="tab-dating" hidden>
-          <div class="mode-panel__devices">
-            <figure class="phone"><img src="assets/final/night-out.jpg" width="616" height="1343" loading="lazy" alt="Dating and Nights Out: 'Lia knows who you're with', a check-in at 11:30, Call me away and Ride home options."></figure>
-            <figure class="watch"><img src="assets/final/watch-dating.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Dating and Nights Out: real-time location sharing."></figure>
-          </div>
-          <div class="mode-panel__text">
-            <p class="mode-panel__num">02</p>
+            <div class="mode__devices">
+              <figure class="phone"><img src="assets/final/start-walk.jpg" width="616" height="1343" loading="lazy" alt="Nightwalk route picker: 13 minutes via Amsterdam with 9 places open, or 12 minutes via Columbus, and who walks with her."></figure>
+              <figure class="watch"><img src="assets/final/watch-nightwalk.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Nightwalk: next check-in 4:32."></figure>
+            </div>
+          </li>
+          <li class="mode mode--dating reveal">
             <h3>Dating &amp; Nights Out</h3>
             <p>Lia knows who she’s with. “Call me away” and a ride home Lia can see are one tap away.</p>
-          </div>
-        </div>
-
-        <div class="mode-panel" role="tabpanel" id="panel-commute" aria-labelledby="tab-commute" hidden>
-          <div class="mode-panel__devices">
-            <figure class="phone"><img src="assets/final/commute.jpg" width="616" height="1343" loading="lazy" alt="Commute in quiet mode: home by 6:42, on track, with the train leg from Penn Station to 79th Street."></figure>
-            <figure class="watch"><img src="assets/final/watch-commute.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Commute: route sharing."></figure>
-          </div>
-          <div class="mode-panel__text">
-            <p class="mode-panel__num">03</p>
+            <div class="mode__devices">
+              <figure class="phone"><img src="assets/final/night-out.jpg" width="616" height="1343" loading="lazy" alt="Dating and Nights Out: 'Lia knows who you're with', a check-in at 11:30, Call me away and Ride home options."></figure>
+              <figure class="watch"><img src="assets/final/watch-dating.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Dating and Nights Out: real-time location sharing."></figure>
+            </div>
+          </li>
+          <li class="mode mode--commute reveal">
             <h3>Commute</h3>
             <p>Quiet by default. Mom hears only if she leaves her usual way.</p>
-          </div>
-        </div>
-
-        <div class="mode-panel" role="tabpanel" id="panel-traveling" aria-labelledby="tab-traveling" hidden>
-          <div class="mode-panel__devices">
-            <figure class="phone"><img src="assets/final/traveling.jpg" width="616" height="1343" loading="lazy" alt="Traveling in Tokyo: 6 minutes to the hotel, police 110 and ambulance 119, and a help phrase in Japanese."></figure>
-            <figure class="watch"><img src="assets/final/watch-traveling.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Traveling: offline ready."></figure>
-          </div>
-          <div class="mode-panel__text">
-            <p class="mode-panel__num">04</p>
+            <div class="mode__devices">
+              <figure class="phone"><img src="assets/final/commute.jpg" width="616" height="1343" loading="lazy" alt="Commute in quiet mode: home by 6:42, on track, with the train leg from Penn Station to 79th Street."></figure>
+              <figure class="watch"><img src="assets/final/watch-commute.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Commute: route sharing."></figure>
+            </div>
+          </li>
+          <li class="mode mode--traveling reveal">
             <h3>Traveling</h3>
             <p>Local emergency numbers, a help phrase in Japanese, and a map that works offline.</p>
-          </div>
-        </div>
+            <div class="mode__devices">
+              <figure class="phone"><img src="assets/final/traveling.jpg" width="616" height="1343" loading="lazy" alt="Traveling in Tokyo: 6 minutes to the hotel, police 110 and ambulance 119, and a help phrase in Japanese."></figure>
+              <figure class="watch"><img src="assets/final/watch-traveling.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Traveling: offline ready."></figure>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -350,15 +331,14 @@
       </div>
     </section>
 
-    <!-- 8 · Design language: the gradient, one card per mode, colors and type -->
+    <!-- 8 · Design language: one card per mode, colors and type -->
     <section class="language" id="design" data-nav="design" aria-labelledby="language-title">
       <div class="wrap">
         <header class="section-head reveal">
           <p class="eyebrow">Design language</p>
-          <h2 id="language-title">One gradient, four atmospheres.</h2>
-          <p class="section-sub">Every color comes from one dusk-to-dawn gradient, the same one that opens the app. Each mode takes one part of it.</p>
+          <h2 id="language-title">Four modes, four atmospheres.</h2>
+          <p class="section-sub">Each mode has its own color, so she can tell at a glance which one is on.</p>
         </header>
-        <div class="wash reveal" aria-hidden="true"><span>Dusk</span><span>Dawn</span></div>
         <ul class="atmos reveal">
           <li><span class="atmos__swatch g-night"></span><h3>Nightwalk</h3><code>#6688FF → #CAFDFF</code><p>Dusk blue softening into streetlight. Cool and alert.</p></li>
           <li><span class="atmos__swatch g-date"></span><h3>Dating &amp; Nights Out</h3><code>#FFA6CA → #FEF5E3</code><p>Rose fading into candlelight. Warm, but still awake.</p></li>

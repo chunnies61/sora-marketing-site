@@ -1,4 +1,4 @@
-// SORA site: the walk scene, Hold for help demo, mode tabs,
+// SORA site: the walk scene, Hold for help demo,
 // scroll reveals and nav state. No libraries.
 (function () {
   document.documentElement.classList.add('js');
@@ -7,7 +7,7 @@
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // centre an item inside a sideways-scrolling row (nav links, mode tabs on phones)
+  // centre an item inside a sideways-scrolling row (nav links)
   var keepInView = function (box, el) {
     if (!box || !box.scrollTo || box.scrollWidth <= box.clientWidth) return;
     var r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
@@ -174,47 +174,6 @@
     end.addEventListener('click', function () { step('setup'); callStart.textContent = 'Try it again'; callStart.focus(); });
   }
 
-  /* ---------- Mode tabs (WAI-ARIA tabs, arrow keys) ---------- */
-  var section = $('#modes');
-  var tabs = $$('.tab');
-  var select = function (tab, focus) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-    });
-    section.setAttribute('data-mode', tab.dataset.mode);
-    keepInView(tab.parentNode, tab);
-    if (focus) tab.focus();
-  };
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener('click', function () { select(tab, false); });
-    tab.addEventListener('keydown', function (e) {
-      var next = null;
-      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
-      if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
-      if (e.key === 'Home') next = tabs[0];
-      if (e.key === 'End') next = tabs[tabs.length - 1];
-      if (next) { e.preventDefault(); select(next, true); }
-    });
-  });
-
-  // on touch screens, a sideways swipe on the phone moves to the next or previous mode
-  $$('.mode-panel').forEach(function (panel) {
-    var x0 = null, y0 = 0;
-    panel.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-    panel.addEventListener('touchend', function (e) {
-      if (x0 === null) return;
-      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-      x0 = null;
-      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      var i = tabs.indexOf($('.tab[aria-selected="true"]'));
-      var next = tabs[clamp(i + (dx < 0 ? 1 : -1), 0, tabs.length - 1)];
-      if (next !== tabs[i]) select(next, false);
-    }, { passive: true });
-  });
-
   /* ---------- Scroll reveals: fade up once, 12px, 0.4s ---------- */
   var reveals = $$('.reveal');
   if ('IntersectionObserver' in window) {
@@ -234,6 +193,14 @@
   window.addEventListener('scroll', navScroll, { passive: true });
   navScroll();
   var links = $$('.nav__links a');
+  var menu = $('#nav-menu'), menuBox = $('#nav-links');
+  if (menu && menuBox) {
+    var menuSet = function (open) { menu.setAttribute('aria-expanded', String(open)); menuBox.classList.toggle('is-open', open); };
+    menu.addEventListener('click', function () { menuSet(menu.getAttribute('aria-expanded') !== 'true'); });
+    menuBox.addEventListener('click', function (e) { if (e.target.closest('a')) menuSet(false); });
+    document.addEventListener('pointerdown', function (e) { if (!nav.contains(e.target)) menuSet(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { menuSet(false); menu.focus(); } });
+  }
   if ('IntersectionObserver' in window) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
