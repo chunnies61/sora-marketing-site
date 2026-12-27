@@ -10,7 +10,7 @@
   <meta property="og:description" content="A safety companion for iPhone and Apple Watch. Sharing starts when she walks and ends at her door.">
   <link rel="canonical" href="https://soracenter.org/">
   <meta property="og:url" content="https://soracenter.org/">
-  <meta property="og:image" content="https://soracenter.org/assets/final/home.jpg">
+  <meta property="og:image" content="https://soracenter.org/assets/app/walk-home.jpg">
   <meta name="theme-color" content="#EFE9FE">
   <link rel="icon" href="assets/devices/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,19 +21,16 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav" id="top">
+  <header class="nav">
     <div class="nav__inner">
       <a class="nav__brand" href="#top" aria-label="SORA home">
         <img src="assets/devices/logo.png" alt="SORA" width="78" height="42">
       </a>
       <nav class="nav__links" aria-label="Sections">
-        <a href="#why">Why</a>
-        <a href="#walk">The walk</a>
+        <a href="#start">How it started</a>
+        <a href="#features">Features</a>
         <a href="#modes">Modes</a>
-        <a href="#quiet">Quiet help</a>
-        <a href="#privacy">Privacy</a>
         <a href="#design">Design</a>
-        <a href="#recognition">Recognition</a>
         <a href="#team">Team</a>
       </nav>
     </div>
@@ -42,13 +39,13 @@
   <main id="main">
 
     <!-- 1 · Hero -->
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" data-nav="" aria-labelledby="hero-title">
       <div class="wrap hero__grid">
         <div class="hero__copy">
           <h1 id="hero-title">The friend who walks you&nbsp;home.</h1>
           <p class="lede">A safety companion for iPhone and Apple&nbsp;Watch. Sharing ends at her door.</p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="#walk">Follow Mei home</a>
+            <a class="btn btn--primary" href="#features">See how it works</a>
             <a class="link-arrow" href="#modes">See the four modes</a>
           </div>
           <ul class="awards-line" aria-label="Recognition">
@@ -57,46 +54,38 @@
           </ul>
         </div>
         <div class="hero__devices">
-          <figure class="phone phone--lg">
-            <img src="assets/final/home.jpg" width="616" height="1343" alt="SORA home screen: a map with the note 'Only you can see you, sharing starts when you walk', a Walk me home button showing 13 minutes, and Mom and Lia listed as walking with her.">
+          <figure class="phone hero__app">
+            <div class="screen">
+              <video id="hero-video" muted loop playsinline preload="auto" width="620" height="1342" poster="assets/app/walk-home.jpg" src="assets/app/walk-home.mp4" aria-label="The SORA app: she taps Walk me home, picks a route with Mom and Lia, walks home, and sees Home safe."></video>
+              <button class="hero__pause" id="hero-pause" type="button" aria-label="Pause the animation"></button>
+            </div>
           </figure>
-          <figure class="watch hero__watch">
-            <img src="assets/final/watch-nightwalk.jpg" width="301" height="369" alt="Apple Watch showing Nightwalk with the next check-in in 4 minutes 32 seconds.">
+          <figure class="phone hero__friend">
+            <img src="assets/app/friend-view.jpg" width="620" height="1342" alt="What a friend sees in SORA: Ana is walking home, 5 minutes left, checked in 2 minutes ago, with buttons to call her or send love.">
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- 2 · The problem, before the product -->
-    <section class="problem" id="why" aria-labelledby="problem-title">
-      <div class="wrap problem__inner reveal">
-        <p class="eyebrow">The problem</p>
-        <h2 id="problem-title" class="problem__statement">Only <span class="num">29%</span> of women in New York are satisfied with transit safety, and <span class="num">82%</span> of US women have experienced sexual harassment or assault, most often in public spaces.</h2>
-        <div class="problem__body">
-          <p>So women plan around it, with route changes, late-night rides and “text me when you’re home.”</p>
-          <p class="problem__turn">SORA turns those scattered habits into one companion for the whole walk.</p>
+    <!-- 2 · How it started: the problem in one sentence -->
+    <section class="problem" id="start" data-nav="start" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">How it started</p>
+          <h2 id="problem-title" class="problem__statement">Only <span class="num">29%</span> of women in New York are satisfied with transit safety.</h2>
+          <p class="problem__turn">Women already look out for each other. SORA turns “text me when you’re home” into one companion for the whole walk.</p>
+          <p class="source"><a href="https://opinium.com/new-york-city-public-transit" target="_blank" rel="noopener">Opinium, New York City Public Transit</a></p>
         </div>
-        <ul class="sources" aria-label="Sources">
-          <li><b>29%</b> <a href="https://opinium.com/new-york-city-public-transit" target="_blank" rel="noopener">Opinium, New York City Public Transit</a></li>
-          <li><b>82%, public spaces</b> <a href="https://newcomb.tulane.edu/sites/default/files/MeToo%202024%20Report%20_1_0.pdf" target="_blank" rel="noopener">#MeToo 2024 National Study, Tulane University and Stop Street Harassment (PDF)</a></li>
+        <ul class="facts reveal">
+          <li class="fact"><p class="fact__num">82%</p><div><p>of US women have experienced sexual harassment or assault, most often in public spaces.</p><p class="source"><a href="https://newcomb.tulane.edu/sites/default/files/MeToo%202024%20Report%20_1_0.pdf" target="_blank" rel="noopener">#MeToo 2024 National Study (PDF)</a></p></div></li>
+          <li class="fact"><p class="fact__num">67%</p><div><p>of women worldwide feel safe walking alone at night. For men, it is 78%.</p><p class="source"><a href="https://www.prnewswire.com/in/news-releases/global-safety-ratings-reach-record-high-302560123.html" target="_blank" rel="noopener">Gallup Global Safety Report 2025</a></p></div></li>
         </ul>
-      </div>
-      <div class="wrap insight__grid">
-        <div class="stat reveal">
-          <p class="stat__num">67<span>%</span></p>
-          <p class="stat__label">Only 67% of women worldwide feel safe walking alone at night where they live.</p>
-          <p class="source"><a href="https://www.prnewswire.com/in/news-releases/global-safety-ratings-reach-record-high-302560123.html" target="_blank" rel="noopener">Gallup Global Safety Report 2025</a></p>
-        </div>
-        <div class="insight__prose reveal">
-          <p class="pull">“Text me when you’re home.”</p>
-          <p>Women already look after each other: a text, a shared location, a friend on the phone until the door. Those habits work, but each one is manual, easy to notice, or left on long after the walk.</p>
-          <p>SORA keeps the habit and takes the work out of it. She picks a mode and taps once. Her circle comes along, and nobody is tracked once she’s home.</p>
-        </div>
       </div>
     </section>
 
     <!-- 3 · The walk: scroll- or drag-driven map scene -->
-    <section class="walk" id="walk" aria-labelledby="walk-title">
+    <span id="features" class="anchor"></span>
+    <section class="walk" id="walk" data-nav="features" aria-labelledby="walk-title">
       <div class="walk__stage">
         <div class="wrap walk__grid">
           <div class="walk__copy">
@@ -205,7 +194,7 @@
     </section>
 
     <!-- 4 · What changed since Red Dot 2026 -->
-    <section class="change" id="change" aria-labelledby="change-title">
+    <section class="change" id="change" data-nav="features" aria-labelledby="change-title">
       <div class="wrap change__grid">
         <div class="change__copy reveal">
           <p class="eyebrow">2026 to now</p>
@@ -221,80 +210,15 @@
             <figcaption><b>2026</b> A map of her location and a list of past paths.</figcaption>
           </figure>
           <figure>
-            <div class="phone"><img src="assets/final/home.jpg" width="616" height="1343" loading="lazy" alt="Current home screen with one action, Walk me home, 13 minutes."></div>
+            <div class="phone"><img src="assets/app/walk-home.jpg" width="620" height="1342" loading="lazy" alt="Current home screen with one action, Walk me home, 13 minutes."></div>
             <figcaption><b>Now</b> One action, “Walk me home”, with her circle named. Sharing starts only when she walks.</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- 5 · Modes (tabs) -->
-    <section class="modes" id="modes" aria-labelledby="modes-title" data-mode="nightwalk">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <h2 id="modes-title">Same friend, different nights.</h2>
-          <p class="section-sub">Every mode keeps the same layout. Only the tint and the tools change.</p>
-        </header>
-
-        <div class="tabs" role="tablist" aria-label="Modes">
-          <button class="tab" role="tab" id="tab-nightwalk" aria-controls="panel-nightwalk" aria-selected="true" data-mode="nightwalk">Nightwalk</button>
-          <button class="tab" role="tab" id="tab-dating" aria-controls="panel-dating" aria-selected="false" tabindex="-1" data-mode="dating">Dating &amp; Nights Out</button>
-          <button class="tab" role="tab" id="tab-commute" aria-controls="panel-commute" aria-selected="false" tabindex="-1" data-mode="commute">Commute</button>
-          <button class="tab" role="tab" id="tab-traveling" aria-controls="panel-traveling" aria-selected="false" tabindex="-1" data-mode="traveling">Traveling</button>
-        </div>
-
-        <div class="mode-panel" role="tabpanel" id="panel-nightwalk" aria-labelledby="tab-nightwalk">
-          <div class="mode-panel__devices">
-            <figure class="phone"><img src="assets/final/start-walk.jpg" width="616" height="1343" loading="lazy" alt="Nightwalk route picker: 13 minutes via Amsterdam with 9 places open, or 12 minutes via Columbus, and who walks with her."></figure>
-            <figure class="watch"><img src="assets/final/watch-nightwalk.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Nightwalk: next check-in 4:32."></figure>
-          </div>
-          <div class="mode-panel__text">
-            <p class="mode-panel__num">01</p>
-            <h3>Nightwalk</h3>
-            <p>She picks the route and who walks with her. The busier way is suggested when more places along it are still open, and check-ins live on her wrist.</p>
-          </div>
-        </div>
-
-        <div class="mode-panel" role="tabpanel" id="panel-dating" aria-labelledby="tab-dating" hidden>
-          <div class="mode-panel__devices">
-            <figure class="phone"><img src="assets/final/night-out.jpg" width="616" height="1343" loading="lazy" alt="Dating and Nights Out: 'Lia knows who you're with', a check-in at 11:30, Call me away and Ride home options."></figure>
-            <figure class="watch"><img src="assets/final/watch-dating.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Dating and Nights Out: real-time location sharing."></figure>
-          </div>
-          <div class="mode-panel__text">
-            <p class="mode-panel__num">02</p>
-            <h3>Dating &amp; Nights Out</h3>
-            <p>Lia knows who she’s with. “Call me away” and a ride home Lia can see are one tap away.</p>
-          </div>
-        </div>
-
-        <div class="mode-panel" role="tabpanel" id="panel-commute" aria-labelledby="tab-commute" hidden>
-          <div class="mode-panel__devices">
-            <figure class="phone"><img src="assets/final/commute.jpg" width="616" height="1343" loading="lazy" alt="Commute in quiet mode: home by 6:42, on track, with the train leg from Penn Station to 79th Street."></figure>
-            <figure class="watch"><img src="assets/final/watch-commute.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Commute: route sharing."></figure>
-          </div>
-          <div class="mode-panel__text">
-            <p class="mode-panel__num">03</p>
-            <h3>Commute</h3>
-            <p>Quiet by default. Mom hears only if she leaves her usual way.</p>
-          </div>
-        </div>
-
-        <div class="mode-panel" role="tabpanel" id="panel-traveling" aria-labelledby="tab-traveling" hidden>
-          <div class="mode-panel__devices">
-            <figure class="phone"><img src="assets/final/traveling.jpg" width="616" height="1343" loading="lazy" alt="Traveling in Tokyo: 6 minutes to the hotel, police 110 and ambulance 119, and a help phrase in Japanese."></figure>
-            <figure class="watch"><img src="assets/final/watch-traveling.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Traveling: offline ready."></figure>
-          </div>
-          <div class="mode-panel__text">
-            <p class="mode-panel__num">04</p>
-            <h3>Traveling</h3>
-            <p>Local emergency numbers, a help phrase in Japanese, and a map that works offline.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6 · Quiet help: two demos on the real screens, one timeline -->
-    <section class="quiet" id="quiet" aria-labelledby="quiet-title">
+    <!-- 5 · Quiet help: two demos on the real screens, one timeline -->
+    <section class="quiet" id="quiet" data-nav="features" aria-labelledby="quiet-title">
       <div class="wrap">
         <header class="section-head reveal">
           <h2 id="quiet-title">Help that doesn’t draw attention.</h2>
@@ -365,16 +289,73 @@
       </div>
     </section>
 
-    <!-- 7 · Privacy statement -->
-    <section class="privacy" id="privacy" aria-labelledby="privacy-title">
-      <div class="wrap privacy__inner reveal">
-        <h2 id="privacy-title" class="privacy__statement">Location sharing is useful for a walk and risky as a habit. In SORA it <mark>starts when she walks</mark>, goes only to <mark>the circle she chose</mark>, and is <mark>deleted when she’s home</mark>.</h2>
-        <p class="privacy__note">Between walks, SORA shares nothing about where she is.</p>
+    <!-- 6 · Modes (tabs) -->
+    <section class="modes" id="modes" data-nav="modes" aria-labelledby="modes-title" data-mode="nightwalk">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <h2 id="modes-title">Same friend, different nights.</h2>
+          <p class="section-sub">Every mode keeps the same layout. Only the tint and the tools change.</p>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Modes">
+          <button class="tab" role="tab" id="tab-nightwalk" aria-controls="panel-nightwalk" aria-selected="true" data-mode="nightwalk">Nightwalk</button>
+          <button class="tab" role="tab" id="tab-dating" aria-controls="panel-dating" aria-selected="false" tabindex="-1" data-mode="dating">Dating &amp; Nights Out</button>
+          <button class="tab" role="tab" id="tab-commute" aria-controls="panel-commute" aria-selected="false" tabindex="-1" data-mode="commute">Commute</button>
+          <button class="tab" role="tab" id="tab-traveling" aria-controls="panel-traveling" aria-selected="false" tabindex="-1" data-mode="traveling">Traveling</button>
+        </div>
+
+        <div class="mode-panel" role="tabpanel" id="panel-nightwalk" aria-labelledby="tab-nightwalk">
+          <div class="mode-panel__devices">
+            <figure class="phone"><img src="assets/final/start-walk.jpg" width="616" height="1343" loading="lazy" alt="Nightwalk route picker: 13 minutes via Amsterdam with 9 places open, or 12 minutes via Columbus, and who walks with her."></figure>
+            <figure class="watch"><img src="assets/final/watch-nightwalk.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Nightwalk: next check-in 4:32."></figure>
+          </div>
+          <div class="mode-panel__text">
+            <p class="mode-panel__num">01</p>
+            <h3>Nightwalk</h3>
+            <p>She picks the route and who walks with her. The busier way is suggested when more places along it are still open, and check-ins live on her wrist.</p>
+          </div>
+        </div>
+
+        <div class="mode-panel" role="tabpanel" id="panel-dating" aria-labelledby="tab-dating" hidden>
+          <div class="mode-panel__devices">
+            <figure class="phone"><img src="assets/final/night-out.jpg" width="616" height="1343" loading="lazy" alt="Dating and Nights Out: 'Lia knows who you're with', a check-in at 11:30, Call me away and Ride home options."></figure>
+            <figure class="watch"><img src="assets/final/watch-dating.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Dating and Nights Out: real-time location sharing."></figure>
+          </div>
+          <div class="mode-panel__text">
+            <p class="mode-panel__num">02</p>
+            <h3>Dating &amp; Nights Out</h3>
+            <p>Lia knows who she’s with. “Call me away” and a ride home Lia can see are one tap away.</p>
+          </div>
+        </div>
+
+        <div class="mode-panel" role="tabpanel" id="panel-commute" aria-labelledby="tab-commute" hidden>
+          <div class="mode-panel__devices">
+            <figure class="phone"><img src="assets/final/commute.jpg" width="616" height="1343" loading="lazy" alt="Commute in quiet mode: home by 6:42, on track, with the train leg from Penn Station to 79th Street."></figure>
+            <figure class="watch"><img src="assets/final/watch-commute.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Commute: route sharing."></figure>
+          </div>
+          <div class="mode-panel__text">
+            <p class="mode-panel__num">03</p>
+            <h3>Commute</h3>
+            <p>Quiet by default. Mom hears only if she leaves her usual way.</p>
+          </div>
+        </div>
+
+        <div class="mode-panel" role="tabpanel" id="panel-traveling" aria-labelledby="tab-traveling" hidden>
+          <div class="mode-panel__devices">
+            <figure class="phone"><img src="assets/final/traveling.jpg" width="616" height="1343" loading="lazy" alt="Traveling in Tokyo: 6 minutes to the hotel, police 110 and ambulance 119, and a help phrase in Japanese."></figure>
+            <figure class="watch"><img src="assets/final/watch-traveling.jpg" width="301" height="369" loading="lazy" alt="Apple Watch, Traveling: offline ready."></figure>
+          </div>
+          <div class="mode-panel__text">
+            <p class="mode-panel__num">04</p>
+            <h3>Traveling</h3>
+            <p>Local emergency numbers, a help phrase in Japanese, and a map that works offline.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 8 · After dark -->
-    <section class="dark" aria-labelledby="dark-title">
+    <!-- 7 · After dark -->
+    <section class="dark" data-nav="modes" aria-labelledby="dark-title">
       <div class="wrap dark__grid">
         <div class="dark__copy reveal">
           <p class="eyebrow eyebrow--dark">After dark</p>
@@ -388,98 +369,35 @@
       </div>
     </section>
 
-    <!-- 9 · What we learned -->
-    <section class="learned" id="learned" aria-labelledby="learned-title">
+    <!-- 8 · Design language, in one card -->
+    <section class="language" id="design" data-nav="design" aria-labelledby="language-title">
       <div class="wrap">
-        <header class="section-head reveal">
-          <p class="eyebrow">Design process</p>
-          <h2 id="learned-title">What we learned</h2>
-          <p class="section-sub">Four things we saw, and the choice each one led to.</p>
-        </header>
-        <ol class="learned__list">
-          <li class="reveal"><h3>The habits work. Each one has a flaw.</h3><p>The text only arrives after the walk is over. The shared location is often left on. Everyone nearby can hear the call until the door.</p><p class="learned__so"><b>So we</b> kept the habits and removed the flaws, instead of inventing a new one.</p></li>
-          <li class="reveal"><h3>Asking for help can be seen.</h3><p>Showing distress can make things worse, and an alarm that goes off by accident is one she stops trusting.</p><p class="learned__so"><b>So</b> help starts silently, and Hold for help needs a long press. A quick tap never counts.</p></li>
-          <li class="reveal"><h3>Location is useful for a walk and risky as a habit.</h3><p>Sharing that has to be switched off by hand stays on.</p><p class="learned__so"><b>So</b> sharing ends by itself at her door, and the route is deleted.</p></li>
-          <li class="reveal"><h3>At night, nothing should have to be relearned.</h3><p>A date, a commute and a trip abroad need different tools, but not a different app.</p><p class="learned__so"><b>So</b> every mode keeps one layout. Only the gradient and the tools change.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 10 · Design language -->
-    <section class="language" id="design" aria-labelledby="language-title">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <p class="eyebrow">Design language</p>
-          <h2 id="language-title">One gradient, four atmospheres.</h2>
-          <p class="section-sub">SORA’s colors come from a single dusk-to-dawn wash, the same gradient that opens the app. Each mode pulls one hue from it and bathes the screen in that color, so the phone feels like the moment she is in.</p>
-        </header>
-        <div class="wash reveal" aria-hidden="true"><span>Dusk</span><span>Dawn</span></div>
-        <ul class="atmos reveal">
-            <li class="atmos__card"><span class="atmos__swatch g-night"></span><div><h3>Nightwalk · Streetlight Blue</h3><code>#6688FF → #CAFDFF</code><p>Cobalt of dusk softening into the wash of a streetlight on wet pavement. Cool and alert, like the sky letting her go home.</p></div></li>
-            <li class="atmos__card"><span class="atmos__swatch g-date"></span><div><h3>Dating · Rose to Cream</h3><code>#FFA6CA → #FEF5E3</code><p>The flush of a rose dissolving into candlelight. Skin-warm and intimate, one shade away from the color of help, so warmth and vigilance share a family.</p></div></li>
-            <li class="atmos__card"><span class="atmos__swatch g-commute"></span><div><h3>Commute · Morning Sky</h3><code>#6CD2F0 → #C3FFF6</code><p>Turquoise of an open sky giving way to the first mint of fresh air. The most ordinary mode gets the most reassuring color.</p></div></li>
-            <li class="atmos__card"><span class="atmos__swatch g-travel"></span><div><h3>Traveling · Periwinkle to Lilac</h3><code>#95A7FA → #EDD1FA</code><p>The in-between hour of a long flight. Unfamiliar dusk drifting into lilac dawn. Held, even when nothing around her is familiar.</p></div></li>
-        </ul>
-
-        <div class="system reveal">
-          <div class="panel panel--actions">
-            <h3>The action layer</h3>
-            <p>Three colors that mean the same thing in every mode, so she learns the buttons once.</p>
-            <ul class="chips">
-              <li><span class="chip chip--start">Walk me home</span><div><b>Indigo to act</b><code>#5C74C4</code><p>The brand color, on every primary button.</p></div></li>
-              <li><span class="chip chip--help">Hold for help</span><div><b>Coral to escalate</b><code>#BC4C54</code><p>Saved for one job: asking for help.</p></div></li>
-              <li><span class="chip chip--ok">I’m OK</span><div><b>Green to confirm</b><code>#04846C</code><p>I’m OK, home safe, all is well.</p></div></li>
-            </ul>
+        <div class="lang reveal">
+          <div class="lang__copy">
+            <h2 id="language-title">One gradient, four atmospheres.</h2>
+            <p>Dusk to dawn, the same colors that open the app. Each mode takes one of them.</p>
           </div>
-          <div class="panel panel--type">
-            <h3>Type</h3>
-            <div class="type-pair">
-              <div><p class="type-sample type-sample--head">Aa</p><p><b>Manrope</b></p><p>For headings. Firm and friendly at large sizes.</p></div>
-              <div><p class="type-sample type-sample--body">Aa</p><p><b>DM Sans</b></p><p>For text and labels. Easy to read at a glance.</p></div>
-            </div>
-          </div>
-          <div class="panel panel--midnight">
-            <div>
-              <h3>After dark: Midnight</h3>
-              <p>A deep blue, <code>#0D1220</code>, instead of alarm black. Layout, tints and actions stay where she expects them.</p>
-            </div>
-            <ul class="midnight">
-              <li><span style="--c:#0D1220"></span>Midnight</li>
-              <li><span style="--c:#1A1F2F"></span>Card</li>
-              <li><span style="--c:#6B82D4"></span>Accent</li>
-              <li><span style="--c:#272F61"></span>Button</li>
-              <li><span style="--c:#6FE0C0"></span>Confirm</li>
-              <li><span style="--c:#FB95B9"></span>Help</li>
-            </ul>
-          </div>
+          <ul class="lang__modes">
+            <li><span class="g-night"></span>Nightwalk</li>
+            <li><span class="g-date"></span>Dating</li>
+            <li><span class="g-commute"></span>Commute</li>
+            <li><span class="g-travel"></span>Traveling</li>
+          </ul>
+          <ul class="lang__rules">
+            <li><span class="chip chip--start">Walk me home</span>Indigo to act</li>
+            <li><span class="chip chip--help">Hold for help</span>Coral to escalate</li>
+            <li><span class="chip chip--ok">I’m OK</span>Green to confirm</li>
+            <li class="lang__type"><b>Manrope</b> for headings, DM Sans for text</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- 11 · Recognition -->
-    <section class="recognition" id="recognition" aria-labelledby="recognition-title">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <p class="eyebrow">Recognition</p>
-          <h2 id="recognition-title">Recognized by international design juries.</h2>
-        </header>
-        <ul class="award-row reveal">
-          <li class="award award--reddot">
-            <a href="https://www.red-dot.org/project/sora-92728" target="_blank" rel="noopener"><img src="assets/awards/reddot-winner-2026.svg" width="284" height="164" alt="Red Dot winner 2026"></a>
-            <p class="award__meta">Brands &amp; Communication Design 2026<br>Wearable Companion System, Mobile User Interface Design</p>
-            <a class="award__link" href="https://www.red-dot.org/project/sora-92728" target="_blank" rel="noopener">View on red-dot.org</a>
-          </li>
-          <li class="award award--muse"><p class="award__name">MUSE Design Awards</p><p class="award__level">Silver</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 12 · Team -->
-    <section class="team" id="team" aria-labelledby="team-title">
+    <!-- 9 · Team, with the award at the end -->
+    <section class="team" id="team" data-nav="team" aria-labelledby="team-title">
       <div class="wrap">
         <header class="section-head reveal">
           <h2 id="team-title">Built by women, for women.</h2>
-          <p class="section-sub">Four designers, one brief: a friend who walks you home.</p>
         </header>
         <ul class="team__grid reveal">
           <li>
@@ -499,14 +417,20 @@
             <div class="team__meta"><p><b>Fan Yang</b><span>Visual Designer</span></p><a href="https://www.linkedin.com/in/fan-y-140516262/" aria-label="Fan Yang on LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4V15.9c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.93h-4v-11Z"/></svg></a></div>
           </li>
         </ul>
+        <div class="honor reveal">
+          <a href="https://www.red-dot.org/project/sora-92728" target="_blank" rel="noopener"><img src="assets/awards/reddot-winner-2026.svg" width="284" height="164" alt="Red Dot winner 2026" loading="lazy"></a>
+          <p>SORA won a Red Dot in 2026, and Silver at the MUSE Design Awards.</p>
+        </div>
       </div>
     </section>
   </main>
 
+  <a class="to-top" id="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20L12 4M15 7L12 4L9 7"/></svg></a>
+
   <footer class="footer">
     <div class="wrap footer__inner">
-      <p class="footer__line">SORA does not surveil. It accompanies.</p>
-      <p class="footer__meta">SORA · 2026 · Named after <i>soror</i>, Latin for sister. <a href="#top">Back to top</a></p>
+      <p class="footer__line">The sister who walks you home.</p>
+      <p class="footer__meta">SORA · 2026 · Named after <i>soror</i>, Latin for sister.</p>
     </div>
   </footer>
 

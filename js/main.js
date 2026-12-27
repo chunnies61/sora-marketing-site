@@ -14,6 +14,22 @@
     box.scrollTo({ left: box.scrollLeft + (r.left - b.left) - (b.width - r.width) / 2, behavior: calm ? 'auto' : 'smooth' });
   };
 
+  /* ---------- Hero: the real app walks home. Still with reduced motion, a tap pauses it ---------- */
+  var film = $('#hero-video'), filmBtn = $('#hero-pause');
+  if (film && filmBtn) {
+    var wants = !calm, seen = true;
+    var filmRun = function () {
+      if (wants && seen) { var p = film.play(); if (p && p.catch) p.catch(function () {}); } else film.pause();
+      filmBtn.setAttribute('aria-label', wants ? 'Pause the animation' : 'Play the animation');
+      filmBtn.classList.toggle('is-paused', !wants);
+    };
+    filmBtn.addEventListener('click', function () { wants = !wants; filmRun(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { seen = e[0].isIntersecting; filmRun(); }, { threshold: 0.15 }).observe(film);
+    }
+    filmRun();
+  }
+
   /* ---------- The walk: scroll or drag moves Mei up Amsterdam Ave ---------- */
   var walk = $('#walk');
   var route = $('#route-live');
@@ -243,16 +259,28 @@
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
+        if (!entry.target.getAttribute('data-nav') && links[0]) links[0].parentNode.scrollLeft = 0;
         links.forEach(function (a) {
-          var on = a.getAttribute('href') === '#' + entry.target.id;
+          var on = a.getAttribute('href') === '#' + entry.target.getAttribute('data-nav');
           a.setAttribute('aria-current', on ? 'true' : 'false');
           if (on) keepInView(a.parentNode, a);
         });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    links.forEach(function (a) {
-      var target = document.querySelector(a.getAttribute('href'));
-      if (target) spy.observe(target);
-    });
+    $$('[data-nav]').forEach(function (part) { spy.observe(part); });
+  }
+
+  /* ---------- Back to top: there once the hero is gone, away while the walk fills the screen ---------- */
+  var toTop = $('#to-top');
+  var hero = $('.hero');
+  if (toTop && hero) {
+    var topCheck = function () {
+      var r = walk ? walk.getBoundingClientRect() : null;
+      var inWalk = r && r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight;
+      toTop.classList.toggle('is-on', hero.getBoundingClientRect().bottom < 0 && !inWalk);
+    };
+    window.addEventListener('scroll', topCheck, { passive: true });
+    window.addEventListener('resize', topCheck);
+    topCheck();
   }
 })();
